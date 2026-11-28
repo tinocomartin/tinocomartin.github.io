@@ -1,0 +1,8 @@
+# Textos de las fotos de la galería. Se editan desde el panel o desde /admin/.
+
+- imagen: "/assets/nocturna/garaje-ko.jpg"
+  titulo: "Garaje KO"
+  lugar: "Parla Este"
+  fecha: "noviembre de 2026"
+  relato: ""
+  alta: "2026-11-28"
