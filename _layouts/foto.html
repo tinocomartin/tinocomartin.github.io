@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{% comment %}
+  Página individual de una foto (para buscadores y para quien llega desde Google Imágenes).
+  Los datos salen de _data/relatos-<galería>.yml. Estas páginas se crean solas (tools/generar_paginas_fotos.py).
+{% endcomment %}
+{% assign relatos_key = "relatos-" | append: page.galeria %}
+{% assign relatos_datos = site.data[relatos_key] %}
+{% if relatos_datos.items %}{% assign relatos_galeria = relatos_datos.items %}{% else %}{% assign relatos_galeria = relatos_datos %}{% endif %}
+{% assign relato = nil %}
+{% for r in relatos_galeria %}
+  {% if r.imagen == page.imagen %}{% assign relato = r %}{% break %}{% endif %}
+{% endfor %}
+{% assign f_lugar = relato.lugar | default: '' %}
+{% assign f_fecha = relato.fecha | default: '' %}
+{% assign f_relato = relato.relato | default: '' %}
+{% assign galeria_nombre = page.galeria | capitalize %}
+{% if page.galeria == 'vehiculos' %}{% assign galeria_nombre = 'Vehículos' %}{% endif %}
+{% assign texto_alt = relato.alt | default: page.title %}
+<article class="foto-page">
+  <header class="page-head">
+    <a class="eyebrow" href="{{ '/' | append: page.galeria | append: '/' | relative_url }}">{{ galeria_nombre }}</a>
+    <h1>{{ page.title }}</h1>
+    {% if f_lugar != '' or f_fecha != '' %}<p class="foto-meta eyebrow">{% if f_lugar != '' %}{{ f_lugar | escape }}{% endif %}{% if f_lugar != '' and f_fecha != '' %} · {% endif %}{% if f_fecha != '' %}{{ f_fecha | escape }}{% endif %}</p>{% endif %}
+  </header>
+
+  <figure class="foto-figure">
+    <img src="{{ page.imagen | relative_url }}" alt="{{ texto_alt | escape }}" decoding="async">
+  </figure>
+
+  {% if f_relato != '' %}
+    <div class="prose foto-relato">{{ f_relato | markdownify }}</div>
+  {% endif %}
+
+  <p class="foto-volver"><a href="{{ '/' | append: page.galeria | append: '/' | relative_url }}">← Ver la galería {{ galeria_nombre }}</a></p>
+</article>
+
+{% assign foto_url = page.url | absolute_url %}
+{% if page.imagen contains '://' %}{% assign foto_img = page.imagen | replace: ' ', '%20' %}{% else %}{% assign foto_img = page.imagen | replace: ' ', '%20' | absolute_url %}{% endif %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"ImageObject","@id":{{ foto_url | append: '#imagen' | jsonify }},"contentUrl":{{ foto_img | jsonify }},"url":{{ foto_url | jsonify }},"name":{{ page.title | jsonify }},"caption":{{ texto_alt | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"es","creator":{"@id":{{ site.url | append: '/#autor' | jsonify }}},"creditText":{{ site.author | jsonify }},"copyrightNotice":{{ '© ' | append: site.author | jsonify }},"isPartOf":{"@id":{{ '/' | append: page.galeria | append: '/' | absolute_url | append: '#galeria' | jsonify }}}{% if f_lugar != '' %},"contentLocation":{"@type":"Place","name":{{ f_lugar | jsonify }}}{% endif %},"mainEntityOfPage":{{ foto_url | jsonify }}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":{{ site.url | append: '/' | jsonify }}},{"@type":"ListItem","position":2,"name":{{ galeria_nombre | jsonify }},"item":{{ '/' | append: page.galeria | append: '/' | absolute_url | jsonify }}},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":{{ foto_url | jsonify }}}]}
+]}
+</script>
