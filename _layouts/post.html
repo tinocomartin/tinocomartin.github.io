@@ -3,7 +3,9 @@ layout: default
 ---
 <article class="text-page blog-post">
   <header class="page-head">
-    <span class="eyebrow">{{ page.date | date: "%-d de %B de %Y" }}</span>
+    {% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}
+    {% assign mes_num = page.date | date: "%-m" | minus: 1 %}
+    <span class="eyebrow">{{ page.date | date: "%-d" }} de {{ meses[mes_num] }} de {{ page.date | date: "%Y" }}</span>
     <h1>{{ page.title }}</h1>
   </header>
 
