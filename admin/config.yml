@@ -26,6 +26,19 @@ media_libraries:
           height: 2400
 
 collections:
+  - name: "textos_paginas"
+    label: "Textos de portada y galerías"
+    description: "Los textos que aparecen en la portada y al principio de cada galería. Si dejas uno vacío, no se muestra."
+    files:
+      - name: "textos"
+        label: "Textos de portada y galerías"
+        file: "_data/textos.yml"
+        fields:
+          - { label: "Portada", name: "portada", widget: "text", required: false }
+          - { label: "Galería Nocturna", name: "nocturna", widget: "text", required: false }
+          - { label: "Galería Paisaje", name: "paisaje", widget: "text", required: false }
+          - { label: "Galería Vehículos", name: "vehiculos", widget: "text", required: false }
+
   - name: "relatos_nocturna"
     label: "Textos — Nocturna"
     media_folder: "/assets/nocturna"
@@ -46,6 +59,8 @@ collections:
                   media_folder: "/assets/nocturna", public_folder: "/assets/nocturna",
                   hint: "Elige la foto haciendo clic en su miniatura." }
               - { label: "Título", name: "titulo", widget: "string", required: false }
+              - { label: "Texto ALT (descripción para buscadores y lectores de pantalla)", name: "alt", widget: "string", required: false,
+                  hint: "Describe lo que se ve en la foto, en una frase. No hace falta repetir el título." }
               - { label: "Lugar", name: "lugar", widget: "string", required: false }
               - { label: "Fecha", name: "fecha", widget: "string", required: false, hint: "Texto libre, por ejemplo: Agosto 2025" }
               - { label: "Relato", name: "relato", widget: "text", required: false,
@@ -71,6 +86,8 @@ collections:
                   media_folder: "/assets/paisaje", public_folder: "/assets/paisaje",
                   hint: "Elige la foto haciendo clic en su miniatura." }
               - { label: "Título", name: "titulo", widget: "string", required: false }
+              - { label: "Texto ALT (descripción para buscadores y lectores de pantalla)", name: "alt", widget: "string", required: false,
+                  hint: "Describe lo que se ve en la foto, en una frase. No hace falta repetir el título." }
               - { label: "Lugar", name: "lugar", widget: "string", required: false }
               - { label: "Fecha", name: "fecha", widget: "string", required: false }
               - { label: "Relato", name: "relato", widget: "text", required: false }
@@ -95,6 +112,8 @@ collections:
                   media_folder: "/assets/vehiculos", public_folder: "/assets/vehiculos",
                   hint: "Elige la foto haciendo clic en su miniatura." }
               - { label: "Título", name: "titulo", widget: "string", required: false }
+              - { label: "Texto ALT (descripción para buscadores y lectores de pantalla)", name: "alt", widget: "string", required: false,
+                  hint: "Describe lo que se ve en la foto, en una frase. No hace falta repetir el título." }
               - { label: "Lugar", name: "lugar", widget: "string", required: false }
               - { label: "Fecha", name: "fecha", widget: "string", required: false }
               - { label: "Relato", name: "relato", widget: "text", required: false }

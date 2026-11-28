@@ -898,3 +898,15 @@ button:focus-visible {
     max-height: calc((100vh - 8.5rem) * 0.82);
   }
 }
+
+/* Textos de portada y galerías (se editan en _data/textos.yml o desde /admin/) */
+.home-intro, .gallery-intro {
+  font-family: var(--serif);
+  color: var(--ink-soft);
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+.home-intro { max-width: 40rem; margin: clamp(2rem, 5vw, 3.5rem) auto 0; padding: 0 var(--gutter); text-align: center; }
+.gallery-intro { max-width: 44rem; margin: 0 0 2rem; }
+.home-intro p, .gallery-intro p { margin: 0 0 1em; }
+.home-intro p:last-child, .gallery-intro p:last-child { margin-bottom: 0; }
