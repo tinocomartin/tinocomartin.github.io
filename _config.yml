@@ -36,6 +36,7 @@ defaults:
 # Genera automáticamente el mapa del sitio para Google (sitemap.xml)
 plugins:
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 # Archivos que Jekyll no publica
 exclude:
