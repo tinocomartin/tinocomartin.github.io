@@ -26,7 +26,17 @@ layout: default
   </header>
 
   <figure class="foto-figure">
-    <img src="{{ page.imagen | relative_url }}" alt="{{ texto_alt | escape }}" decoding="async">
+    {% comment %} Versiones medianas (las crea la tarea "Miniaturas de galerías"). Si aún no existen, se usa solo el original. {% endcomment %}
+    {% assign f_nombre = page.imagen | split: '/' | last %}
+    {% capture resp_m %}/assets/resp/{{ page.galeria }}/{{ f_nombre }}.1200.webp{% endcapture %}
+    {% capture resp_l %}/assets/resp/{{ page.galeria }}/{{ f_nombre }}.2000.webp{% endcapture %}
+    {% assign resp_hay_m = false %}{% assign resp_hay_l = false %}
+    {% for f in site.static_files %}{% if f.path == resp_m %}{% assign resp_hay_m = true %}{% elsif f.path == resp_l %}{% assign resp_hay_l = true %}{% endif %}{% endfor %}
+    <picture>
+      {% if resp_hay_m %}<source media="(max-width: 700px)" srcset="{{ resp_m | relative_url | replace: ' ', '%20' | replace: ',', '%2C' }}">{% endif %}
+      {% if resp_hay_l %}<source media="(max-width: 1400px)" srcset="{{ resp_l | relative_url | replace: ' ', '%20' | replace: ',', '%2C' }}">{% endif %}
+      <img src="{{ page.imagen | relative_url }}" alt="{{ texto_alt | escape }}" decoding="async">
+    </picture>
   </figure>
 
   {% if f_relato != '' %}

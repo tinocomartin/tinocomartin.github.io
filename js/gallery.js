@@ -79,14 +79,29 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* Elige la versión de la foto según el tamaño real con que se va a ver:
+     móvil/pantalla normal -> 1200 o 2000 px; pantallas grandes o retina -> el original.
+     Si una versión no existe o falla, se usa el original. */
+  function pick(item) {
+    var full = item.getAttribute("data-full");
+    var ar = parseFloat(item.style.getPropertyValue("--ar")) || 1.5;
+    var w = Math.min(window.innerWidth, window.innerHeight * ar) * (window.devicePixelRatio || 1);
+    var m = item.getAttribute("data-m"), l = item.getAttribute("data-l");
+    if (w <= 1300 && m) return m;
+    if (w <= 2100 && l) return l;
+    return full;
+  }
+
   function render(index) {
     var item = items[index];
     var d = dataFor(item);
     var hasStory = !!d.relato;
 
     lightbox.classList.add("is-loading");
-    var src = item.getAttribute("data-full");
+    var src = pick(item);
+    var full = item.getAttribute("data-full");
     el.img.onload = function () { lightbox.classList.remove("is-loading"); };
+    el.img.onerror = function () { el.img.onerror = null; if (src !== full) el.img.src = full; };
     if (el.img.getAttribute("src") !== src) el.img.src = src;
     else lightbox.classList.remove("is-loading");
     el.img.alt = d.alt;
@@ -110,7 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
     [index - 1, index + 1].forEach(function (i) {
       var it = items[(i + items.length) % items.length];
       var pre = new Image();
-      pre.src = it.getAttribute("data-full");
+      pre.src = pick(it);
     });
   }
 

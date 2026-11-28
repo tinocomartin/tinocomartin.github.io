@@ -41,7 +41,13 @@ layout: default
       {% assign paginas_fotos = site.pages | where: "galeria", galeria_slug %}
       {% capture thumbs_folder %}/assets/thumbs/{{ galeria_slug }}/{% endcapture %}
       {% capture thumb_list %}{% for f in site.static_files %}{% if f.path contains thumbs_folder %}|{{ f.path }}|{% endif %}{% endfor %}{% endcapture %}
+      {% capture resp_folder %}/assets/resp/{{ galeria_slug }}/{% endcapture %}
+      {% capture resp_list %}{% for f in site.static_files %}{% if f.path contains resp_folder %}|{{ f.path }}|{% endif %}{% endfor %}{% endcapture %}
       {% for photo in photos %}
+        {% capture resp_m %}{{ resp_folder }}{{ photo.name }}.1200.webp{% endcapture %}
+        {% capture resp_l %}{{ resp_folder }}{{ photo.name }}.2000.webp{% endcapture %}
+        {% capture resp_m_needle %}|{{ resp_m }}|{% endcapture %}
+        {% capture resp_l_needle %}|{{ resp_l }}|{% endcapture %}
         {% assign ar = site.data.proporciones[photo.name] | default: 1.5 %}
         {% comment %} Busca el relato de esta foto con un bucle (sin el filtro "where", que daba error). {% endcomment %}
         {% assign relato = nil %}
@@ -63,6 +69,8 @@ layout: default
            class="gallery-item{% if relato.relato and relato.relato != '' %} has-story{% endif %}"
            style="--ar: {{ ar }}"
            data-full="{{ photo.path | relative_url }}"
+           {% if resp_list contains resp_m_needle %}data-m="{{ resp_m | relative_url }}"{% endif %}
+           {% if resp_list contains resp_l_needle %}data-l="{{ resp_l | relative_url }}"{% endif %}
            data-file="{{ photo.name | escape }}"
            data-titulo="{{ titulo | escape }}"
            data-alt="{{ texto_alt | escape }}"

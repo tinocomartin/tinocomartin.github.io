@@ -2,6 +2,8 @@
 # - Se ejecuta sola cada vez que se añaden, cambian o borran fotos (con Sveltia, GitHub Desktop o la web de GitHub).
 # - También se puede lanzar a mano: pestaña "Actions" > "Miniaturas de galerías" > "Run workflow".
 # Las miniaturas se guardan en assets/thumbs/<galería>/<foto>.jpg
+# Además crea versiones medianas (1200 px y 2000 px de lado largo, WebP) en assets/resp/<galería>/<foto>.1200.webp
+# y .2000.webp, que usan el visor y las páginas de foto según el tamaño de pantalla. El original no se toca.
 name: Miniaturas de galerías
 
 on:
@@ -12,6 +14,7 @@ on:
       - "assets/paisaje/**"
       - "assets/vehiculos/**"
       - "assets/fototerapia/**"
+      - ".github/workflows/miniaturas.yml"
   workflow_dispatch:
 
 permissions:
@@ -62,6 +65,30 @@ jobs:
                 rm -f "$t"
               fi
             done
+
+            # 3) Versiones medianas (para móvil y pantallas normales). El original no se modifica.
+            mkdir -p "assets/resp/$gal"
+            find "assets/$gal" -maxdepth 1 -type f \
+              \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
+              -print0 | while IFS= read -r -d '' f; do
+                for par in "1200:88" "2000:90"; do
+                  lado=${par%%:*}; cal=${par##*:}
+                  out="assets/resp/$gal/$(basename "$f").$lado.webp"
+                  if [ ! -f "$out" ]; then
+                    echo "Creando $out"
+                    "$IM" "${f}[0]" -resize "${lado}x${lado}>" -quality "$cal" -define webp:method=6 "$out"
+                  fi
+                done
+              done
+
+            # 4) Borrar versiones medianas de fotos que ya no existen
+            find "assets/resp/$gal" -maxdepth 1 -type f -name '*.webp' -print0 | while IFS= read -r -d '' t; do
+              nombre=$(basename "$t" | sed -E 's/\.(1200|2000)\.webp$//')
+              if [ ! -f "assets/$gal/$nombre" ]; then
+                echo "Borrando versión huérfana $t"
+                rm -f "$t"
+              fi
+            done
           done
 
       - name: Guardar cambios y reconstruir la web
@@ -70,9 +97,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/thumbs
+          git add -A assets/thumbs assets/resp
           if git diff --cached --quiet; then
-            echo "No hay miniaturas nuevas."
+            echo "No hay miniaturas ni versiones nuevas."
           else
             git commit -m "Miniaturas de galerías (automático)"
             git pull --rebase origin main
