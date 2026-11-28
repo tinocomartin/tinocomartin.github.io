@@ -1,0 +1,8 @@
+# Textos de las fotos de la galería. Se editan desde el panel o desde /admin/.
+
+- imagen: "/assets/vehiculos/prueba.jpg"
+  titulo: "Prueba"
+  lugar: "Madrid"
+  fecha: ""
+  relato: ""
+  alta: "2026-11-28"
