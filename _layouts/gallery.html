@@ -38,6 +38,7 @@ layout: default
         el visor sigue abriendo la foto original.
         Se busca con un bucle sencillo, sin filtros, para que funcione en cualquier versión de Jekyll.
       {% endcomment %}
+      {% assign paginas_fotos = site.pages | where: "galeria", galeria_slug %}
       {% capture thumbs_folder %}/assets/thumbs/{{ galeria_slug }}/{% endcapture %}
       {% capture thumb_list %}{% for f in site.static_files %}{% if f.path contains thumbs_folder %}|{{ f.path }}|{% endif %}{% endfor %}{% endcapture %}
       {% for photo in photos %}
@@ -47,13 +48,18 @@ layout: default
         {% for r in relatos_galeria %}
           {% if r.imagen == photo.path %}{% assign relato = r %}{% break %}{% endif %}
         {% endfor %}
+        {% comment %} Página propia de la foto (para buscadores). Si aún no existe, el enlace sigue yendo a la imagen. {% endcomment %}
+        {% assign enlace_foto = photo.path %}
+        {% for pf in paginas_fotos %}
+          {% if pf.imagen == photo.path %}{% assign enlace_foto = pf.url %}{% break %}{% endif %}
+        {% endfor %}
         {% assign titulo_auto = photo.basename | replace: '-', ' ' | replace: '_', ' ' | remove: ' copia' | strip %}
         {% assign titulo = relato.titulo | default: titulo_auto %}
         {% assign texto_alt = relato.alt | default: titulo %}
         {% capture thumb_path %}{{ thumbs_folder }}{{ photo.name }}.jpg{% endcapture %}
         {% capture thumb_needle %}|{{ thumb_path }}|{% endcapture %}
         {% if thumb_list contains thumb_needle %}{% assign grid_src = thumb_path %}{% else %}{% assign grid_src = photo.path %}{% endif %}
-        <a href="{{ photo.path | relative_url }}"
+        <a href="{{ enlace_foto | relative_url }}"
            class="gallery-item{% if relato.relato and relato.relato != '' %} has-story{% endif %}"
            style="--ar: {{ ar }}"
            data-full="{{ photo.path | relative_url }}"

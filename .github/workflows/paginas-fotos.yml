@@ -1,0 +1,52 @@
+# Mantiene una página por foto (fotos/<galería>/<nombre>.md) a partir de _data/relatos-*.yml.
+# - Se ejecuta sola cuando cambian los textos de las fotos (panel, Sveltia o GitHub).
+# - También se puede lanzar a mano: pestaña "Actions" > "Páginas de fotos" > "Run workflow".
+# Una foto ya existente conserva su dirección; si el archivo de textos no se puede leer, no se toca nada.
+name: Páginas de fotos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_data/relatos-*.yml"
+      - "assets/nocturna/**"
+      - "assets/paisaje/**"
+      - "assets/vehiculos/**"
+      - "tools/generar_paginas_fotos.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: paginas-fotos
+  cancel-in-progress: false
+
+jobs:
+  paginas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar Python
+        run: pip install --quiet pyyaml
+
+      - name: Crear, actualizar y limpiar las páginas
+        run: python3 tools/generar_paginas_fotos.py
+
+      - name: Guardar cambios y reconstruir la web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A fotos
+          if git diff --cached --quiet; then
+            echo "Las páginas de fotos ya estaban al día."
+          else
+            git commit -m "Páginas de fotos (automático)"
+            git pull --rebase origin main
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
