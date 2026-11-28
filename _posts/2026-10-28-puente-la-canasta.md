@@ -1,8 +1,9 @@
 ---
-title: Puente La Canasta
+title: Puente de la Canasta
 date: 2026-10-28
 imagen: /assets/blog/PUENTE LA CANASTA.webp
 pagina_relacionada: /nocturna/
+description: "Un puente de ladrillo en ruinas sobre un cauce de piedra, pintado con luz cálida en una noche estrellada."
 ---
 
 Llegamos casi ya con la luz agotada. El sendero, que al principio parecía claro, se fue deshaciendo entre campos yermos hasta perderse del todo entre los bloques de granito. Avanzamos entre carrasquillas y juncos, con el equipo a cuestas, esquivando rocas redondeadas por siglos de agua que ahora dormían secas bajo nuestros pies.
