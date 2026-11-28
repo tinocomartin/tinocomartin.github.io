@@ -1,0 +1,17 @@
+---
+layout: null
+sitemap: false
+permalink: /sitemap-imagenes.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{%- assign paginas_fotos = site.pages | where: "layout", "foto" -%}
+{%- for pf in paginas_fotos %}
+  <url>
+    <loc>{{ pf.url | absolute_url | xml_escape }}</loc>
+    <image:image>
+      <image:loc>{{ pf.imagen | uri_escape | absolute_url | xml_escape }}</image:loc>
+    </image:image>
+  </url>
+{%- endfor %}
+</urlset>
