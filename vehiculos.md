@@ -4,5 +4,5 @@ title: Vehículos
 permalink: /vehiculos/
 folder: /assets/vehiculos/
 imagen_compartir: /assets/vehiculos/CHRISLER%20RED.webp
-description: "Clásicos, tractores y vehículos oxidados, retratados con cariño."
+description: "Coches clásicos, tractores, furgonetas y camiones abandonados, fotografiados de noche con luz cálida y estrellas. Galería de José Antonio Tinoco Martín."
 ---

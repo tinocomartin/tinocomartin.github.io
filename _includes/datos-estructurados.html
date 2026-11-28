@@ -1,0 +1,25 @@
+{%- comment -%}
+  Datos estructurados (Schema.org, JSON-LD) para buscadores. No se ven en la web.
+  Siempre: WebSite + Person (el autor). Además, según la página: BlogPosting, CollectionPage, AboutPage o Blog.
+  Solo se usan datos que ya están en la web (título, descripción, imagen, fecha, redes). No se inventa nada.
+{%- endcomment -%}
+{%- assign ds_home = site.url | append: '/' -%}
+{%- assign ds_page_url = page.url | absolute_url -%}
+{%- assign ds_redes = site.redes | where_exp: "r", "r.url != ''" -%}
+{%- if share_img contains '://' -%}{%- assign ds_img = share_img -%}{%- else -%}{%- assign ds_img = share_img | absolute_url -%}{%- endif -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":{{ ds_home | append: '#website' | jsonify }},"url":{{ ds_home | jsonify }},"name":{{ site.title | jsonify }},"description":{{ site.description | jsonify }},"inLanguage":"es","publisher":{"@id":{{ ds_home | append: '#autor' | jsonify }}}},
+{"@type":"Person","@id":{{ ds_home | append: '#autor' | jsonify }},"name":{{ site.author | jsonify }},"alternateName":"Tinoco","jobTitle":"Fotógrafo","url":{{ ds_home | jsonify }},"image":{{ '/assets/autor/autor.jpg' | absolute_url | jsonify }}{% if ds_redes.size > 0 %},"sameAs":[{% for r in ds_redes %}{{ r.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}}
+{%- if page.layout == 'post' -%}
+,{"@type":"BlogPosting","@id":{{ ds_page_url | append: '#entrada' | jsonify }},"mainEntityOfPage":{{ ds_page_url | jsonify }},"headline":{{ page.title | jsonify }},"description":{{ page_desc | jsonify }},"image":{{ ds_img | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"inLanguage":"es","author":{"@id":{{ ds_home | append: '#autor' | jsonify }}},"publisher":{"@id":{{ ds_home | append: '#autor' | jsonify }}}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":{{ ds_home | jsonify }}},{"@type":"ListItem","position":2,"name":"Blog","item":{{ '/blog/' | absolute_url | jsonify }}},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":{{ ds_page_url | jsonify }}}]}
+{%- elsif page.layout == 'gallery' -%}
+,{"@type":"CollectionPage","@id":{{ ds_page_url | append: '#galeria' | jsonify }},"url":{{ ds_page_url | jsonify }},"name":{{ page.title | jsonify }},"description":{{ page_desc | jsonify }},"inLanguage":"es","isPartOf":{"@id":{{ ds_home | append: '#website' | jsonify }}},"author":{"@id":{{ ds_home | append: '#autor' | jsonify }}}}
+{%- elsif page.url == '/sobre-mi/' -%}
+,{"@type":"AboutPage","@id":{{ ds_page_url | append: '#pagina' | jsonify }},"url":{{ ds_page_url | jsonify }},"name":{{ page.title | jsonify }},"description":{{ page_desc | jsonify }},"inLanguage":"es","mainEntity":{"@id":{{ ds_home | append: '#autor' | jsonify }}}}
+{%- elsif page.url == '/blog/' -%}
+,{"@type":"Blog","@id":{{ ds_page_url | append: '#blog' | jsonify }},"url":{{ ds_page_url | jsonify }},"name":{{ site.title | append: ' · Blog' | jsonify }},"description":{{ page_desc | jsonify }},"inLanguage":"es","author":{"@id":{{ ds_home | append: '#autor' | jsonify }}}}
+{%- endif -%}
+]}
+</script>
