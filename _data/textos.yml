@@ -1,0 +1,11 @@
+# Textos de la portada y de las tres galerías.
+# Para cambiarlos: escribe entre las comillas, respetando las comillas. Si lo dejas vacío (""), el texto no se muestra.
+# También se editan desde /admin/ (apartado «Textos de portada y galerías»).
+
+portada: "Fotografío de noche, paisajes y vehículos que el tiempo ha dejado atrás. Esta web reúne mis imágenes y, de algunas, la historia de cómo nacieron. Entra por la galería que prefieras: Nocturna, Paisaje o Vehículos."
+
+nocturna: "Ermitas, iglesias en ruinas, búnkeres, puentes y monumentos vistos de noche, con la luz justa para que se dibujen bajo la Vía Láctea, la luna o las estrellas girando sobre ellos."
+
+paisaje: "Niebla sobre una ciudad, tormenta en el mar, campos de lavanda, hayedos, cascadas y costa. Paisajes buscados con la luz del amanecer, del atardecer o de la ciudad de noche."
+
+vehiculos: "Coches, furgonetas, tractores, camiones y hasta algún carro de combate que el campo ha ido recuperando, retratados de noche. El óxido, la hierba y la luz cálida cuentan lo que fueron."

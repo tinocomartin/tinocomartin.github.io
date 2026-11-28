@@ -17,6 +17,10 @@ description: "Portafolio de fotografía nocturna, de paisaje y de vehículos cl�
   </div>
 </section>
 
+{% if site.data.textos.portada and site.data.textos.portada != '' %}
+<section class="home-intro">{{ site.data.textos.portada | markdownify }}</section>
+{% endif %}
+
 <section class="home-quote">
   <blockquote>Capturar esa luz en medio de la oscuridad es mi manera de encontrar equilibrio.</blockquote>
   <a class="eyebrow" href="{{ '/fototerapia/' | relative_url }}">Fototerapia</a>

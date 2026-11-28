@@ -25,6 +25,9 @@ layout: default
     <span class="eyebrow">{{ photos.size }} fotografías</span>
   </header>
 
+  {% assign intro = site.data.textos[galeria_slug] %}
+  {% if intro and intro != '' %}<div class="gallery-intro">{{ intro | markdownify }}</div>{% endif %}
+
   {% if photos.size == 0 %}
     <p class="gallery-empty">Todavía no hay fotos en esta galería. Sube imágenes a la carpeta
       <code>{{ page.folder }}</code> del repositorio y aparecerán aquí automáticamente.</p>
@@ -47,6 +50,7 @@ layout: default
         {% endfor %}
         {% assign titulo_auto = photo.basename | replace: '-', ' ' | replace: '_', ' ' | remove: ' copia' | strip %}
         {% assign titulo = relato.titulo | default: titulo_auto %}
+        {% assign texto_alt = relato.alt | default: titulo %}
         {% capture thumb_path %}{{ thumbs_folder }}{{ photo.name }}.jpg{% endcapture %}
         {% capture thumb_needle %}|{{ thumb_path }}|{% endcapture %}
         {% if thumb_list contains thumb_needle %}{% assign grid_src = thumb_path %}{% else %}{% assign grid_src = photo.path %}{% endif %}
@@ -56,10 +60,11 @@ layout: default
            data-full="{{ photo.path | relative_url }}"
            data-file="{{ photo.name | escape }}"
            data-titulo="{{ titulo | escape }}"
+           data-alt="{{ texto_alt | escape }}"
            data-lugar="{{ relato.lugar | escape }}"
            data-fecha="{{ relato.fecha | escape }}"
            data-relato="{{ relato.relato | escape }}">
-          <img src="{{ grid_src | relative_url }}" alt="{{ titulo | escape }}" loading="lazy" decoding="async">
+          <img src="{{ grid_src | relative_url }}" alt="{{ texto_alt | escape }}" loading="lazy" decoding="async">
           <span class="gallery-item-title">{{ titulo | escape }}</span>
         </a>
       {% endfor %}

@@ -59,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return {
       file: item.getAttribute("data-file"),
       titulo: item.getAttribute("data-titulo") || "",
+      alt: item.getAttribute("data-alt") || item.getAttribute("data-titulo") || "",
       lugar: item.getAttribute("data-lugar") || "",
       fecha: item.getAttribute("data-fecha") || "",
       relato: item.getAttribute("data-relato") || ""
@@ -88,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
     el.img.onload = function () { lightbox.classList.remove("is-loading"); };
     if (el.img.getAttribute("src") !== src) el.img.src = src;
     else lightbox.classList.remove("is-loading");
-    el.img.alt = d.titulo;
+    el.img.alt = d.alt;
 
     el.counter.textContent = (index + 1) + " / " + items.length;
     el.caption.textContent = d.titulo;
