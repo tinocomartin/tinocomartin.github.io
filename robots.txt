@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tinocomartin.com/sitemap.xml
+Sitemap: https://tinocomartin.com/sitemap-imagenes.xml
