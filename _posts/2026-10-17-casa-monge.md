@@ -3,6 +3,7 @@ title: Casa Monge
 date: 2026-10-17
 imagen: /assets/nocturna/CASA MONGE.webp
 pagina_relacionada: /nocturna/
+description: "Una casa abandonada de dos plantas, con arcos y ventanas vacías, pintada con luz cálida bajo las estrellas."
 ---
 
 Hay casas que no terminan de caerse, como si les diera pereza dejar de serlo. Esta, a medio camino entre Aranjuez y Colmenar de Oreja, conserva sus dos plantas, sus arcos y unas ventanas que ya no miran a nadie, mientras el tejado se descuelga hacia la tierra como un párpado cansado.

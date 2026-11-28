@@ -1,8 +1,9 @@
 ---
-title: Un Cuento en Segovia.
+title: Un cuento en Segovia
 date: 2026-10-12
 imagen: /assets/blog/UN CUENTO EN SEGOVIA.webp
 pagina_relacionada: ''
+description: "El Alcázar de Segovia bajo la nieve, visto desde un montículo: una fotografía de paisaje de invierno y la historia de cómo nació."
 ---
 
 
