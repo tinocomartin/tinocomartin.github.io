@@ -29,7 +29,7 @@ jobs:
   miniaturas:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Preparar Python
         run: pip install --quiet pillow==12.3.0
