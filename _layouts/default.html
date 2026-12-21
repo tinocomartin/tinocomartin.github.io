@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% comment %}
     Política de seguridad de contenido (CSP) por etiqueta: GitHub Pages no permite cabeceras propias.
-    Solo permite scripts, fuentes e imágenes de esta misma web. Se deja fuera /opiniones/, que carga el
+    Solo permite scripts, fuentes e imágenes de esta misma web. Se deja fuera /contacto/, que carga el
     widget de comentarios de Disfora (si algún día se quita, se puede aplicar a todas las páginas).
   {% endcomment %}
-  {% unless page.url == '/opiniones/' %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">{% endunless %}
+  {% unless page.url == '/contacto/' %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">{% endunless %}
   <meta name="referrer" content="strict-origin-when-cross-origin">
   {% capture page_title %}{% if page.seo_title %}{{ page.seo_title }}{% elsif page.layout == "foto" %}{{ page.title }} | {{ site.author }}{% elsif page.title and page.title != "Inicio" %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} · {{ site.author }}{% endif %}{% endcapture %}
   {% assign page_desc = page.description | default: '' | strip_html | strip %}
@@ -63,7 +63,7 @@
     <span></span><span></span><span></span>
   </button>
 
-{% assign menu = "/|Inicio,/nocturna/|Nocturna,/paisaje/|Paisaje,/vehiculos/|Vehículos,/fototerapia/|Fototerapia,/blog/|Blog,/opiniones/|Opiniones,/sobre-mi/|Sobre mí,/contacto/|Contacto" | split: "," %}  <nav class="site-nav" id="site-nav" aria-label="Menú principal">
+{% assign menu = "/|Inicio,/nocturna/|Nocturna,/paisaje/|Paisaje,/vehiculos/|Vehículos,/fototerapia/|Fototerapia,/blog/|Blog,/sobre-mi/|Sobre mí,/contacto/|Contacto" | split: "," %}  <nav class="site-nav" id="site-nav" aria-label="Menú principal">
     {% for entrada in menu %}
       {% assign partes = entrada | split: "|" %}
       <a href="{{ partes[0] | relative_url }}"{% if page.url == partes[0] %} aria-current="page"{% endif %}>{{ partes[1] }}</a>

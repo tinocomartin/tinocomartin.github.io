@@ -933,3 +933,9 @@ button:focus-visible {
 .foto-nav a { padding: 0.4rem 0; text-decoration: none; color: var(--ink-soft); }
 .foto-nav a:last-child { text-align: right; }
 .foto-nav a:hover { color: var(--accent-text); }
+
+/* Opiniones, dentro de Contacto */
+.opiniones { margin-top: 3.5rem; }
+.opiniones h2 { margin: 0 0 1rem; }
+.opiniones-caja { margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--rule); border-radius: 6px; font-family: var(--sans); font-size: 1rem; text-align: left; }
+.opiniones-aviso { margin: 1.5rem 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }

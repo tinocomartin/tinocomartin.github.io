@@ -2,9 +2,11 @@
 layout: page
 title: Contacto
 permalink: /contacto/
-antetitulo: "En redes"
+antetitulo: "Redes y opiniones"
 clase: "prose is-center"
-description: "Sigue el trabajo fotográfico de José Antonio Tinoco Martín en redes sociales."
+description: "Escribe a José Antonio Tinoco Martín, sigue su trabajo en redes y deja tu opinión sobre sus fotografías."
+redirect_from:
+  - /opiniones/
 ---
 {% assign redes = site.redes | where_exp: "r", "r.url != ''" %}
 
@@ -19,3 +21,14 @@ description: "Sigue el trabajo fotográfico de José Antonio Tinoco Martín en r
 {% else %}
 <p>Muy pronto encontrarás aquí los enlaces a mis perfiles en redes sociales, donde podrás seguir mi trabajo y escribirme.</p>
 {% endif %}
+
+<section class="opiniones" id="opiniones">
+<h2>Opiniones</h2>
+<p>¿Qué te han parecido las fotografías? Escribe aquí lo que quieras compartir: lo que te ha gustado, lo que cambiarías o la historia de un lugar que conozcas.</p>
+<div class="opiniones-caja">
+<div data-disfora-comments></div>
+<p class="opiniones-aviso">Los comentarios se publican después de revisarlos. Al enviar uno, tu nombre y el contenido del mensaje se guardan en el servicio Disfora.</p>
+</div>
+</section>
+
+<script src="https://disfora.com/public/disfora.js" async></script>
