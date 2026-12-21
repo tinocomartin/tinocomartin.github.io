@@ -32,6 +32,14 @@ layout: default
 {{ content }}
   </div>
 
+  {% comment %} Enlace a la página de la fotografía de portada, si está en una galería. {% endcomment %}
+  {% assign portada_nombre = page.imagen | replace: '%20', ' ' | split: '/' | last %}
+  {% assign paginas_foto = site.pages | where: "layout", "foto" %}
+  {% for pf in paginas_foto %}
+    {% assign pf_nombre = pf.imagen | split: '/' | last %}
+    {% if pf_nombre == portada_nombre %}<p class="blog-post-related"><a href="{{ pf.url | relative_url }}">Ver la fotografía: {{ pf.title | escape }} →</a></p>{% break %}{% endif %}
+  {% endfor %}
+
   {% if page.pagina_relacionada and page.pagina_relacionada != "" %}
     {% assign related_page = site.pages | where: "url", page.pagina_relacionada | first %}
     <p class="blog-post-related">

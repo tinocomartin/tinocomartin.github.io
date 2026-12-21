@@ -43,6 +43,24 @@ layout: default
     <div class="prose foto-relato">{{ f_relato | markdownify }}</div>
   {% endif %}
 
+  {% comment %} Si alguna entrada del blog usa esta misma foto, se enlaza su historia. {% endcomment %}
+  {% for p in site.posts %}
+    {% assign p_nombre = p.imagen | replace: '%20', ' ' | split: '/' | last %}
+    {% if p_nombre == f_nombre %}<p class="foto-historia"><a href="{{ p.url | relative_url }}">Leer la historia: {{ p.title | escape }} →</a></p>{% break %}{% endif %}
+  {% endfor %}
+
+  {% comment %} Anterior y siguiente, en el mismo orden que la galería. {% endcomment %}
+  {% assign hermanas = site.pages | where: "galeria", page.galeria | sort: "imagen" %}
+  {% assign f_prev = nil %}{% assign f_next = nil %}{% assign f_visto = false %}
+  {% for h in hermanas %}
+    {% if f_visto %}{% assign f_next = h %}{% break %}{% endif %}
+    {% if h.url == page.url %}{% assign f_visto = true %}{% else %}{% assign f_prev = h %}{% endif %}
+  {% endfor %}
+  <nav class="foto-nav" aria-label="Otras fotografías de la galería">
+    {% if f_prev %}<a rel="prev" href="{{ f_prev.url | relative_url }}">← {{ f_prev.title | escape }}</a>{% else %}<span></span>{% endif %}
+    {% if f_next %}<a rel="next" href="{{ f_next.url | relative_url }}">{{ f_next.title | escape }} →</a>{% endif %}
+  </nav>
+
   <p class="foto-volver"><a href="{{ '/' | append: page.galeria | append: '/' | relative_url }}">← Ver la galería {{ galeria_nombre }}</a></p>
 </article>
 

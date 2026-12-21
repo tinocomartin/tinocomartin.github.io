@@ -135,26 +135,40 @@ document.addEventListener("DOMContentLoaded", function () {
     setHash(slug(items[currentIndex].getAttribute("data-file")));
   }
 
+  function urlConHash(h) { return location.pathname + location.search + (h ? "#" + h : ""); }
   function setHash(h) {
     if (!window.history || !history.replaceState) return;
-    var url = location.pathname + location.search + (h ? "#" + h : "");
-    history.replaceState(null, "", url);
+    history.replaceState(history.state, "", urlConHash(h));
   }
 
   function open(index) {
     lastFocused = document.activeElement;
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
+    // Un paso propio en el historial: así "Atrás" cierra el visor en vez de salir de la galería
+    if (window.history && history.pushState) {
+      history.replaceState(null, "", urlConHash(""));
+      history.pushState({ visor: true }, "", urlConHash(""));
+    }
     show(index);
     el.close.focus();
   }
 
-  function close() {
+  function ocultar() {
     lightbox.hidden = true;
     document.body.style.overflow = "";
-    setHash("");
     if (lastFocused) lastFocused.focus();
   }
+
+  function close() {
+    if (window.history && history.state && history.state.visor) history.back(); // popstate lo oculta
+    else { setHash(""); ocultar(); }
+  }
+
+  window.addEventListener("popstate", function () {
+    if (!lightbox.hidden) ocultar();
+    else if (history.state && history.state.visor) setHash(""); // "Adelante": se queda en la galería
+  });
 
   // ---------- Eventos ----------
 
@@ -184,6 +198,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.key === "Escape") close();
     if (e.key === "ArrowLeft") show(currentIndex - 1);
     if (e.key === "ArrowRight") show(currentIndex + 1);
+    if (e.key === "Tab") { // el foco no sale del visor mientras está abierto
+      var bs = Array.prototype.filter.call(lightbox.querySelectorAll("button"), function (b) { return b.offsetParent !== null; });
+      var i = bs.indexOf(document.activeElement);
+      e.preventDefault();
+      bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+    }
   });
 
   var tx = null, ty = null;
