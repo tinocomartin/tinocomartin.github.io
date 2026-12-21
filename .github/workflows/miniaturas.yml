@@ -1,9 +1,7 @@
-# Crea automáticamente una miniatura ligera de cada foto de las galerías.
-# - Se ejecuta sola cada vez que se añaden, cambian o borran fotos (con Sveltia, GitHub Desktop o la web de GitHub).
+# Crea automáticamente las versiones ligeras de cada foto (galerías, blog y portada), convertidas a sRGB.
+# - Se ejecuta sola cada vez que se añaden, cambian o borran fotos (con el panel, Sveltia, GitHub Desktop o la web de GitHub).
 # - También se puede lanzar a mano: pestaña "Actions" > "Miniaturas de galerías" > "Run workflow".
-# Las miniaturas se guardan en assets/thumbs/<galería>/<foto>.jpg
-# Además crea versiones medianas (1200 px y 2000 px de lado largo, WebP) en assets/resp/<galería>/<foto>.1200.webp
-# y .2000.webp, que usan el visor y las páginas de foto según el tamaño de pantalla. El original no se toca.
+# Todo el detalle está en tools/generar_imagenes.py. Los originales no se tocan.
 name: Miniaturas de galerías
 
 on:
@@ -13,7 +11,9 @@ on:
       - "assets/nocturna/**"
       - "assets/paisaje/**"
       - "assets/vehiculos/**"
-      - "assets/fototerapia/**"
+      - "assets/blog/**"
+      - "assets/portada/portada.jpg"
+      - "tools/generar_imagenes.py"
       - ".github/workflows/miniaturas.yml"
   workflow_dispatch:
 
@@ -31,65 +31,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Instalar ImageMagick
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Preparar Python
+        run: pip install --quiet pillow==12.3.0
 
-      - name: Crear y limpiar miniaturas
-        run: |
-          set -eu
-          IM=$(command -v magick || command -v convert)
-          LADO=1000       # lado largo de la miniatura, en píxeles
-          CALIDAD=82
-
-          for gal in nocturna paisaje vehiculos fototerapia; do
-            [ -d "assets/$gal" ] || continue
-            mkdir -p "assets/thumbs/$gal"
-
-            # 1) Crear las miniaturas que faltan
-            find "assets/$gal" -maxdepth 1 -type f \
-              \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.tif' -o -iname '*.tiff' \) \
-              -print0 | while IFS= read -r -d '' f; do
-                out="assets/thumbs/$gal/$(basename "$f").jpg"
-                if [ ! -f "$out" ]; then
-                  echo "Creando $out"
-                  "$IM" "${f}[0]" -auto-orient -background white -alpha remove -alpha off \
-                    -resize "${LADO}x${LADO}>" -strip -interlace Plane -quality "$CALIDAD" "$out"
-                fi
-              done
-
-            # 2) Borrar miniaturas de fotos que ya no existen
-            find "assets/thumbs/$gal" -maxdepth 1 -type f -name '*.jpg' -print0 | while IFS= read -r -d '' t; do
-              nombre=$(basename "$t" .jpg)
-              if [ ! -f "assets/$gal/$nombre" ]; then
-                echo "Borrando miniatura huérfana $t"
-                rm -f "$t"
-              fi
-            done
-
-            # 3) Versiones medianas (para móvil y pantallas normales). El original no se modifica.
-            mkdir -p "assets/resp/$gal"
-            find "assets/$gal" -maxdepth 1 -type f \
-              \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
-              -print0 | while IFS= read -r -d '' f; do
-                for par in "1200:88" "2000:90"; do
-                  lado=${par%%:*}; cal=${par##*:}
-                  out="assets/resp/$gal/$(basename "$f").$lado.webp"
-                  if [ ! -f "$out" ]; then
-                    echo "Creando $out"
-                    "$IM" "${f}[0]" -resize "${lado}x${lado}>" -quality "$cal" -define webp:method=6 "$out"
-                  fi
-                done
-              done
-
-            # 4) Borrar versiones medianas de fotos que ya no existen
-            find "assets/resp/$gal" -maxdepth 1 -type f -name '*.webp' -print0 | while IFS= read -r -d '' t; do
-              nombre=$(basename "$t" | sed -E 's/\.(1200|2000)\.webp$//')
-              if [ ! -f "assets/$gal/$nombre" ]; then
-                echo "Borrando versión huérfana $t"
-                rm -f "$t"
-              fi
-            done
-          done
+      - name: Crear, actualizar y limpiar las versiones
+        run: python3 tools/generar_imagenes.py
 
       - name: Guardar cambios y reconstruir la web
         env:
@@ -97,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/thumbs assets/resp
+          git add -A assets/thumbs assets/resp assets/portada tools/imagenes.json
           if git diff --cached --quiet; then
             echo "No hay miniaturas ni versiones nuevas."
           else

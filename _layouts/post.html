@@ -10,12 +10,35 @@ layout: default
   </header>
 
   {% if page.imagen %}
-    <img class="blog-post-cover" src="{{ page.imagen | relative_url }}" alt="{{ page.title | escape }}">
+    {% comment %} Texto alternativo: el de esa misma foto en su galería; si no lo hay, el título. {% endcomment %}
+    {% assign portada_nombre = page.imagen | replace: '%20', ' ' | split: '/' | last %}
+    {% assign portada_alt = '' %}
+    {% assign claves = "relatos-nocturna,relatos-paisaje,relatos-vehiculos" | split: "," %}
+    {% for c in claves %}
+      {% assign lista = site.data[c] %}
+      {% for r in lista %}
+        {% assign r_nombre = r.imagen | split: '/' | last %}
+        {% if r_nombre == portada_nombre and r.alt and r.alt != '' %}{% assign portada_alt = r.alt %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    {% if portada_alt == '' %}{% assign portada_alt = page.title %}{% endif %}
+    <picture>
+      <source media="(max-width: 700px)" srcset="{% include version-foto.html imagen=page.imagen tipo="1200" %}">
+      <img class="blog-post-cover" src="{% include version-foto.html imagen=page.imagen tipo="2000" %}" alt="{{ portada_alt | escape }}" fetchpriority="high">
+    </picture>
   {% endif %}
 
   <div class="prose" markdown="1">
 {{ content }}
   </div>
+
+  {% comment %} Enlace a la página de la fotografía de portada, si está en una galería. {% endcomment %}
+  {% assign portada_nombre = page.imagen | replace: '%20', ' ' | split: '/' | last %}
+  {% assign paginas_foto = site.pages | where: "layout", "foto" %}
+  {% for pf in paginas_foto %}
+    {% assign pf_nombre = pf.imagen | split: '/' | last %}
+    {% if pf_nombre == portada_nombre %}<p class="blog-post-related"><a href="{{ pf.url | relative_url }}">Ver la fotografía: {{ pf.title | escape }} →</a></p>{% break %}{% endif %}
+  {% endfor %}
 
   {% if page.pagina_relacionada and page.pagina_relacionada != "" %}
     {% assign related_page = site.pages | where: "url", page.pagina_relacionada | first %}

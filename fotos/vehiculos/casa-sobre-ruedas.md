@@ -3,6 +3,6 @@ layout: foto
 galeria: vehiculos
 imagen: "/assets/vehiculos/casa-sobre-ruedas.jpg"
 title: "Casa sobre Ruedas"
-description: "Casa sobre Ruedas. Fotografía de la galería Vehículos de José Antonio Tinoco Martín."
+description: "Furgón Mercedes amarillo aparcado sobre la hierba, iluminado de noche, con el parabrisas azulado y nubes en el cielo."
 permalink: /vehiculos/casa-sobre-ruedas/
 ---

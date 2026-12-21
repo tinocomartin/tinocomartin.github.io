@@ -37,7 +37,9 @@ defaults:
 plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
+  - jekyll-feed
 
 # Archivos que Jekyll no publica
 exclude:
   - README.md
+  - tools

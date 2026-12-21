@@ -29,9 +29,10 @@
   --bg-soft: #efece5;
   --ink: #1d1c1a;
   --ink-soft: #55514a;
-  --muted: #8a857b;
+  --muted: #6b665d;
   --rule: #dcd7cc;
-  --accent: #9a7a43;
+  --accent: #9a7a43;       /* líneas y adornos */
+  --accent-text: #7d6132;  /* el mismo dorado, más oscuro, para texto pequeño (contraste AA) */
   --overlay: rgba(12, 12, 13, 0.55);
 
   --max: 1320px;
@@ -51,6 +52,7 @@
     --muted: #8c867c;
     --rule: #2b2a28;
     --accent: #c9a96b;
+    --accent-text: #c9a96b;
     --overlay: rgba(0, 0, 0, 0.6);
   }
 }
@@ -180,8 +182,10 @@ button:focus-visible {
   flex-direction: column;
   justify-content: center;
   gap: 6px;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
+  padding: 7px;
+  margin-right: -7px;
   background: none;
   border: none;
   cursor: pointer;
@@ -258,7 +262,7 @@ button:focus-visible {
   color: var(--ink);
 }
 .home-quote .eyebrow { display: inline-block; margin-top: 1.4rem; text-decoration: none; transition: color 0.25s ease; }
-.home-quote a.eyebrow:hover { color: var(--accent); }
+.home-quote a.eyebrow:hover { color: var(--accent-text); }
 .home-quote .eyebrow::before {
   content: "";
   display: inline-block;
@@ -315,7 +319,7 @@ button:focus-visible {
   font-size: 1.55rem;
   transition: color 0.3s ease;
 }
-.category-card:hover h3 { color: var(--accent); }
+.category-card:hover h3 { color: var(--accent-text); }
 .category-caption p {
   grid-column: 1 / -1;
   width: 100%;
@@ -361,7 +365,7 @@ button:focus-visible {
   font-size: 3.6em;
   line-height: 0.82;
   padding: 0.07em 0.1em 0 0;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .prose h2 {
   font-size: 1.9rem;
@@ -402,7 +406,7 @@ button:focus-visible {
 }
 .about-text p { margin-bottom: 1.15em; }
 .about-text p:last-child {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Contacto */
@@ -415,7 +419,7 @@ button:focus-visible {
   border-bottom: 1px solid var(--rule);
   transition: border-color 0.3s ease, color 0.3s ease;
 }
-.social-list a:hover { color: var(--accent); border-color: var(--accent); }
+.social-list a:hover { color: var(--accent-text); border-color: var(--accent); }
 .prose.is-center { text-align: center; }
 .prose.is-center > p:first-of-type::first-letter {
   float: none; font-size: inherit; line-height: inherit; padding: 0; color: inherit;
@@ -515,8 +519,8 @@ button:focus-visible {
   .footer-signature { filter: none; opacity: 0.7; }
 }
 .site-footer p { margin: 0 auto 0.35rem; }
-.footer-social a { text-decoration: none; color: var(--ink-soft); }
-.footer-social a:hover { color: var(--accent); }
+.footer-social a { display: inline-block; padding: 0.6rem 0.4rem; text-decoration: none; color: var(--ink-soft); }
+.footer-social a:hover { color: var(--accent-text); }
 
 /* ============ 404 ============ */
 .not-found { text-align: center; padding: 4rem 0 2rem; }
@@ -524,7 +528,7 @@ button:focus-visible {
   font-family: var(--serif);
   font-size: 6rem;
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 1rem;
 }
 .not-found h1 { font-size: 2.2rem; margin-bottom: 1rem; }
@@ -539,7 +543,7 @@ button:focus-visible {
   text-decoration: none;
   color: var(--ink-soft);
 }
-.not-found-links a:hover { color: var(--accent); }
+.not-found-links a:hover { color: var(--accent-text); }
 
 /* ============ Visor de imágenes (lightbox) con relato ============ */
 .lightbox {
@@ -854,7 +858,7 @@ button:focus-visible {
 }
 
 .blog-card:hover h3,
-.blog-card:focus-visible h3 { color: var(--accent); }
+.blog-card:focus-visible h3 { color: var(--accent-text); }
 
 .blog-card-body p {
   color: var(--ink-soft);
@@ -877,7 +881,7 @@ button:focus-visible {
 
 .blog-post-related a,
 .blog-post-back a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   font-family: var(--sans);
   letter-spacing: 0.02em;
@@ -914,7 +918,7 @@ button:focus-visible {
 /* Página individual de cada foto */
 .foto-page { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) 3rem; }
 .foto-page .page-head a.eyebrow { display: block; margin-bottom: 1rem; text-decoration: none; }
-.foto-page .page-head a.eyebrow:hover { color: var(--accent); }
+.foto-page .page-head a.eyebrow:hover { color: var(--accent-text); }
 .foto-meta { margin-top: 0.8rem; }
 .foto-figure { margin: 0 auto 2.5rem; text-align: center; }
 .foto-figure picture { display: contents; }
@@ -922,4 +926,10 @@ button:focus-visible {
 .foto-relato { margin-bottom: 2rem; }
 .foto-volver { text-align: center; font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .foto-volver a { color: var(--muted); text-decoration: none; }
-.foto-volver a:hover { color: var(--accent); }
+.foto-volver a:hover { color: var(--accent-text); }
+.foto-historia { text-align: center; margin-bottom: 2rem; font-family: var(--serif); font-size: 1.15rem; }
+.foto-historia a { color: var(--accent-text); }
+.foto-nav { display: flex; justify-content: space-between; gap: 1.5rem; max-width: 44rem; margin: 0 auto 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-family: var(--serif); }
+.foto-nav a { padding: 0.4rem 0; text-decoration: none; color: var(--ink-soft); }
+.foto-nav a:last-child { text-align: right; }
+.foto-nav a:hover { color: var(--accent-text); }
