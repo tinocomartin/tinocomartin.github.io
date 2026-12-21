@@ -1,0 +1,14 @@
+{%- comment -%}
+  Devuelve la dirección de la versión ligera de una foto; si todavía no existe, la de la foto original.
+  Uso: {% include version-foto.html imagen="/assets/nocturna/X.webp" tipo="mini" %}   tipo: mini, 1200 o 2000
+{%- endcomment -%}
+{%- assign vf_img = include.imagen | remove: site.url | replace: '%20', ' ' -%}
+{%- assign vf_partes = vf_img | split: '/' -%}
+{%- assign vf_salida = vf_img -%}
+{%- if include.tipo == 'mini' -%}
+  {%- capture vf_ruta -%}/assets/thumbs/{{ vf_partes[2] }}/{{ vf_partes[3] }}.jpg{%- endcapture -%}
+{%- else -%}
+  {%- capture vf_ruta -%}/assets/resp/{{ vf_partes[2] }}/{{ vf_partes[3] }}.{{ include.tipo }}.webp{%- endcapture -%}
+{%- endif -%}
+{%- for f in site.static_files -%}{%- if f.path == vf_ruta -%}{%- assign vf_salida = vf_ruta -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{{- vf_salida | relative_url | replace: ' ', '%20' | replace: ',', '%2C' -}}

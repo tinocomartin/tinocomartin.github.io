@@ -16,7 +16,7 @@ layout: default
       {% for post in posts %}
         {% assign mes_num = post.date | date: "%-m" | minus: 1 %}
         <a class="blog-card" href="{{ post.url | relative_url }}">
-          {% if post.imagen %}<img src="{{ post.imagen | relative_url }}" alt="" loading="lazy">{% endif %}
+          {% if post.imagen %}<img src="{% include version-foto.html imagen=post.imagen tipo="mini" %}" alt="" {% if forloop.index > 2 %}loading="lazy" {% endif %}decoding="async">{% endif %}
           <div class="blog-card-body">
             <span class="eyebrow">{{ post.date | date: "%-d" }} de {{ meses[mes_num] }} de {{ post.date | date: "%Y" }}</span>
             <h3>{{ post.title }}</h3>
