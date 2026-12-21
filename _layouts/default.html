@@ -4,6 +4,13 @@
   <meta name="disfora-site-verification" content="241ebc13c262ff867fbb7d727bf9037b">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% comment %}
+    Política de seguridad de contenido (CSP) por etiqueta: GitHub Pages no permite cabeceras propias.
+    Solo permite scripts, fuentes e imágenes de esta misma web. Se deja fuera /opiniones/, que carga el
+    widget de comentarios de Disfora (si algún día se quita, se puede aplicar a todas las páginas).
+  {% endcomment %}
+  {% unless page.url == '/opiniones/' %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">{% endunless %}
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   {% capture page_title %}{% if page.seo_title %}{{ page.seo_title }}{% elsif page.layout == "foto" %}{{ page.title }} | {{ site.author }}{% elsif page.title and page.title != "Inicio" %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} · {{ site.author }}{% endif %}{% endcapture %}
   {% assign page_desc = page.description | default: site.description | strip_html | strip %}
   {% assign share_img = page.imagen_compartir | default: page.imagen | default: site.imagen_compartir | replace: ' ', '%20' %}
