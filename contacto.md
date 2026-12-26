@@ -31,4 +31,5 @@ redirect_from:
 </div>
 </section>
 
+<script src="/js/cierra-panel.js"></script>
 <script src="https://disfora.com/public/disfora.js" async></script>

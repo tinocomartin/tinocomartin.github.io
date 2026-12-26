@@ -1,0 +1,46 @@
+# Vigilancia de la web. Solo lee: no puede cambiar nada.
+# - En cada cambio: que compile, sin enlaces rotos, sin código ajeno y sin pérdida masiva de fotos originales.
+# - Cada lunes: que la web publicada responda, con HTTPS, y no contenga código no autorizado.
+# Si algo falla, GitHub avisa por correo y sale en rojo en "Actions".
+name: Comprobar la web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cambios:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Fotos originales
+        env:
+          ANTES: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 tools/comprobar_web.py --fotos "$ANTES" HEAD
+      - name: Compilar como GitHub Pages
+        uses: actions/jekyll-build-pages@e4ef22193c23ea849fc3fea6dbce69da1ee65b6d # v1.0.9
+      - name: Enlaces y código ajeno
+        run: python3 tools/comprobar_web.py _site
+
+  publicada:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/comprobar_web.py --vivo
