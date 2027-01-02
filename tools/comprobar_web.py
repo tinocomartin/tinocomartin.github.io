@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlparse
 
 WEB = "https://tinocomartin.com"
-PERMITIDO = {"/contacto/": {"disfora.com"}, "/admin/": {"unpkg.com"}}  # código externo admitido, y solo ahí
+PERMITIDO = {"/contacto/": {"disfora.com"}}  # código externo admitido, y solo ahí
 MAX_FOTOS = 5  # más originales borrados o cambiados de golpe = aviso
 fallos = []
 avisos = []  # no ponen la tarea en rojo
@@ -91,7 +91,7 @@ def viva():
     if len(urls) < 100:
         fallos.append(f"El mapa del sitio solo tiene {len(urls)} direcciones")
     fotos = [u for u in urls if re.search(r"/(nocturna|paisaje|vehiculos)/.", u)]
-    for u in [x for x in urls if x not in fotos] + fotos[::20] + [WEB + "/admin/"]:
+    for u in [x for x in urls if x not in fotos] + fotos[::20]:
         estado, _, cuerpo = pedir(u)
         if estado != 200:
             fallos.append(f"{u} responde {estado or 'sin conexión'}")

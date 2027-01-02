@@ -903,7 +903,7 @@ button:focus-visible {
   }
 }
 
-/* Textos de portada y galerías (se editan en _data/textos.yml o desde /admin/) */
+/* Textos de portada y galerías (se editan en _data/textos.yml o desde el panel) */
 .home-intro, .gallery-intro {
   font-family: var(--serif);
   color: var(--ink-soft);

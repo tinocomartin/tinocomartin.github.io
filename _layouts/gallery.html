@@ -4,8 +4,7 @@ layout: default
 {% assign galeria_slug = page.folder | remove: '/assets/' | remove: '/' %}
 {% assign relatos_key = "relatos-" | append: galeria_slug %}
 {% comment %}
-  Sveltia guarda los textos dentro de una lista llamada "items" (archivo _data/relatos-<galería>.yml).
-  Se lee esa lista; si el archivo fuera una lista directa, también se admite.
+  Los textos están en _data/relatos-<galería>.yml, como lista directa (también se admite dentro de "items").
 {% endcomment %}
 {% assign relatos_datos = site.data[relatos_key] %}
 {% if relatos_datos.items %}
