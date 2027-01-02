@@ -13,6 +13,7 @@ WEB = "https://tinocomartin.com"
 PERMITIDO = {"/contacto/": {"disfora.com"}, "/admin/": {"unpkg.com"}}  # código externo admitido, y solo ahí
 MAX_FOTOS = 5  # más originales borrados o cambiados de golpe = aviso
 fallos = []
+avisos = []  # no ponen la tarea en rojo
 
 
 class Pagina(HTMLParser):
@@ -27,6 +28,8 @@ class Pagina(HTMLParser):
             self.codigo.append(a["src"])
         if tag == "object" and a.get("data"):
             self.codigo.append(a["data"])
+        if tag == "a" and "gallery-item" in (a.get("class") or "") and a.get("data-alt", "") == a.get("data-titulo", ""):
+            avisos.append(f"Foto sin texto ALT: {a.get('data-titulo')}")
         if tag == "form" and a.get("action"):
             self.codigo.append(a["action"])
         if tag == "meta" and (a.get("http-equiv") or "").lower() == "refresh":
@@ -125,6 +128,8 @@ if __name__ == "__main__":
         fotos(*sys.argv[2:4])
     else:
         compilada(sys.argv[1].rstrip("/"))
+    for a in sorted(set(avisos)):
+        print("::warning::" + a)
     for f in sorted(set(fallos)):
         print("::error::" + f)
     sys.exit(bool(fallos))
