@@ -17,9 +17,7 @@ on:
       - ".github/workflows/miniaturas.yml"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
+permissions: {}
 
 concurrency:
   group: miniaturas
@@ -28,8 +26,12 @@ concurrency:
 jobs:
   miniaturas:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # guardar en main lo que genera esta tarea
+      pages: write # pedir que se reconstruya la web
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Preparar Python
         run: 'pip install --quiet --only-binary :all: pillow==12.3.0'
@@ -48,8 +50,12 @@ jobs:
             echo "No hay miniaturas ni versiones nuevas."
           else
             git commit -m "Miniaturas de galerías (automático)"
-            git pull --rebase origin main
-            git push
+            # La otra tarea automática puede guardar a la vez: se reintenta
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              [ "$i" = 3 ] && exit 1
+              sleep 5
+            done
             # Los envíos hechos por esta tarea no siempre reconstruyen la web: se pide a mano
-            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
           fi
