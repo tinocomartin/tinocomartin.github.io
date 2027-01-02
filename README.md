@@ -6,7 +6,6 @@ Hecha con Jekyll y publicada con GitHub Pages (dominio en Cloudflare).
 ## Publicar
 
 Las fotos y las entradas se publican desde el panel; no hace falta tocar este repositorio.
-Como alternativa está el editor de https://tinocomartin.com/admin/ (Sveltia CMS).
 
 ## Qué hace la web sola
 

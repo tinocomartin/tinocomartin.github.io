@@ -3,7 +3,7 @@
 // ------------------------------------------------------------
 // - Funciona con cualquier galería que use el layout "gallery".
 // - Los textos (título, lugar, fecha, relato) se gestionan de forma
-//   visual desde /admin/ y llegan ya listos en cada miniatura
+//   visual desde el panel y llegan ya listos en cada miniatura
 //   (atributos data-titulo, data-lugar, data-fecha, data-relato).
 // - No hace falta tocar este archivo al añadir fotos o relatos.
 // ============================================================

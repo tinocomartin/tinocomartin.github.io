@@ -1,5 +1,5 @@
 # Crea automáticamente las versiones ligeras de cada foto (galerías, blog y portada), convertidas a sRGB.
-# - Se ejecuta sola cada vez que se añaden, cambian o borran fotos (con el panel, Sveltia, GitHub Desktop o la web de GitHub).
+# - Se ejecuta sola cada vez que se añaden, cambian o borran fotos (con el panel, GitHub Desktop o la web de GitHub).
 # - También se puede lanzar a mano: pestaña "Actions" > "Miniaturas de galerías" > "Run workflow".
 # Todo el detalle está en tools/generar_imagenes.py. Los originales no se tocan.
 name: Miniaturas de galerías

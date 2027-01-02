@@ -1,5 +1,5 @@
 # Mantiene una página por foto (fotos/<galería>/<nombre>.md) a partir de _data/relatos-*.yml.
-# - Se ejecuta sola cuando cambian los textos de las fotos (panel, Sveltia o GitHub).
+# - Se ejecuta sola cuando cambian los textos de las fotos (panel o GitHub).
 # - También se puede lanzar a mano: pestaña "Actions" > "Páginas de fotos" > "Run workflow".
 # Una foto ya existente conserva su dirección; si el archivo de textos no se puede leer, no se toca nada.
 name: Páginas de fotos
